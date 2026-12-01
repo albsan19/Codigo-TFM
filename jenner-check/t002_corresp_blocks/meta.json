@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_corresp_blocks",
+  "source_file": "SAS TFM FINAL.sas",
+  "source_blob_sha": "ddf9d2d3f85f5032d37fd415d2e3931c3881b5b7",
+  "source_commit": "a69af5c61fc3dc7e459115b3022292ecfb5bd2b8",
+  "notes": "The select recodes (c_relaciones ... c_futuro) and the PROC CORRESP calls from the script, with sode_ptep supplied as a stand-in 60-row table in the prelude. Author code untouched."
+}

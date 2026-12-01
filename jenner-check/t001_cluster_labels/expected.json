@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-01T06:16:10.852315Z",
+  "_captured_run_id": "r_49b598daf4564ac4b13ad755cfe9615e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set TFM.RELACIONES_2 has 60 observations and 2 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

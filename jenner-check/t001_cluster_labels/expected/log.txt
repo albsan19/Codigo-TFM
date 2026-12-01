@@ -1,0 +1,285 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in survey data: the original reads cluster assignments saved in
+4             C:\Users\USUARIO\Documents\TFM. Each block gets 60 respondents and a
+5             cluster label in the range the script's SELECT statements expect. */
+6          libname TFM '.';
+NOTE: Library TFM assigned path=..
+7
+8          %macro mk(ds, k);
+9          data TFM.&ds;
+10           do var1 = 1 to 60;
+11             cluster = mod(var1 * 7, &k) + 1;
+12             output;
+13           end;
+14         run;
+15         %mend;
+16         %mk(Relaciones_2, 7);
+NOTE: DATA TFM.RELACIONES_2
+
+
+NOTE: The data set TFM.RELACIONES_2 has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+17         %mk(rrss_2, 10);
+NOTE: DATA TFM.RRSS_2
+
+
+NOTE: The data set TFM.RRSS_2 has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+18         %mk(Politica_2, 9);
+NOTE: DATA TFM.POLITICA_2
+
+
+NOTE: The data set TFM.POLITICA_2 has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+19         %mk(europa_2, 7);
+NOTE: DATA TFM.EUROPA_2
+
+
+NOTE: The data set TFM.EUROPA_2 has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+20         %mk(pandemia_2, 8);
+NOTE: DATA TFM.PANDEMIA_2
+
+
+NOTE: The data set TFM.PANDEMIA_2 has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+21         %mk(Educacion_2, 10);
+NOTE: DATA TFM.EDUCACION_2
+
+
+NOTE: The data set TFM.EDUCACION_2 has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+22         %mk(Social_2, 4);
+NOTE: DATA TFM.SOCIAL_2
+
+
+NOTE: The data set TFM.SOCIAL_2 has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+23         %mk(Trabajo_2, 10);
+NOTE: DATA TFM.TRABAJO_2
+
+
+NOTE: The data set TFM.TRABAJO_2 has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+24         %mk(Planeta_2, 2);
+NOTE: DATA TFM.PLANETA_2
+
+
+NOTE: The data set TFM.PLANETA_2 has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25         %mk(Futuro_2, 7);
+NOTE: DATA TFM.FUTURO_2
+
+
+NOTE: The data set TFM.FUTURO_2 has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26         %mk(SD_2, 5);
+NOTE: DATA TFM.SD_2
+
+
+NOTE: The data set TFM.SD_2 has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27
+28         data TFM.Encuesta_imp;
+29           do i = 1 to 60;
+30             tu_genero = mod(i, 2);
+31             output;
+32           end;
+33         run;
+NOTE: DATA TFM.ENCUESTA_IMP
+
+
+NOTE: The data set TFM.ENCUESTA_IMP has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+34
+35         libname TFM '.';
+NOTE: Library TFM assigned path=..
+36
+37         proc contents data = TFM.Encuesta_imp;
+38         run;
+NOTE: PROC CONTENTS data=TFM.ENCUESTA_IMP
+
+39
+40         data TFM.Relaciones_Cl;
+41         set TFM.Relaciones_2;
+42         cluster_relaciones = cluster;
+43         drop cluster var1;
+44         run;
+NOTE: DATA TFM.RELACIONES_CL
+
+
+NOTE: There were 60 observations read from the data set TFM.RELACIONES_2.
+NOTE: The data set TFM.RELACIONES_CL has 60 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+45
+46         data TFM.rrss_Cl;
+47         set TFM.rrss_2;
+48         cluster_rrss = cluster;
+49         drop cluster var1;
+50         run;
+NOTE: DATA TFM.RRSS_CL
+
+
+NOTE: There were 60 observations read from the data set TFM.RRSS_2.
+NOTE: The data set TFM.RRSS_CL has 60 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+51
+52         data TFM.Politica_Cl;
+53         set TFM.Politica_2;
+54         cluster_politica = cluster;
+55         drop cluster var1;
+56         run;
+NOTE: DATA TFM.POLITICA_CL
+
+
+NOTE: There were 60 observations read from the data set TFM.POLITICA_2.
+NOTE: The data set TFM.POLITICA_CL has 60 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+57
+58         data TFM.europa_Cl;
+59         set TFM.europa_2;
+60         cluster_europa = cluster;
+61         drop cluster var1;
+62         run;
+NOTE: DATA TFM.EUROPA_CL
+
+
+NOTE: There were 60 observations read from the data set TFM.EUROPA_2.
+NOTE: The data set TFM.EUROPA_CL has 60 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+63
+64         data TFM.Pandemia_Cl;
+65         set TFM.pandemia_2;
+66         cluster_pandemia=cluster;
+67         drop cluster var1;
+68         run;
+NOTE: DATA TFM.PANDEMIA_CL
+
+
+NOTE: There were 60 observations read from the data set TFM.PANDEMIA_2.
+NOTE: The data set TFM.PANDEMIA_CL has 60 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+69
+70         data TFM.Educacion_Cl;
+71         set TFM.Educacion_2;
+72         cluster_educacion = cluster;
+73         drop cluster var1;
+74         run;
+NOTE: DATA TFM.EDUCACION_CL
+
+
+NOTE: There were 60 observations read from the data set TFM.EDUCACION_2.
+NOTE: The data set TFM.EDUCACION_CL has 60 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+75
+76         data TFM.Social_Cl;
+77         set TFM.Social_2;
+78         cluster_social = cluster;
+79         drop cluster var1;
+80         run;
+NOTE: DATA TFM.SOCIAL_CL
+
+
+NOTE: There were 60 observations read from the data set TFM.SOCIAL_2.
+NOTE: The data set TFM.SOCIAL_CL has 60 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+81
+82         data TFM.Trabajo_Cl;
+83         set TFM.Trabajo_2;
+84         cluster_trabajo = cluster;
+85         drop cluster var1;
+86         run;
+NOTE: DATA TFM.TRABAJO_CL
+
+
+NOTE: There were 60 observations read from the data set TFM.TRABAJO_2.
+NOTE: The data set TFM.TRABAJO_CL has 60 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+87
+88         data TFM.Planeta_Cl;
+89         set TFM.Planeta_2;
+90         cluster_planeta= cluster;
+91         drop cluster var1;
+92         run;
+NOTE: DATA TFM.PLANETA_CL
+
+
+NOTE: There were 60 observations read from the data set TFM.PLANETA_2.
+NOTE: The data set TFM.PLANETA_CL has 60 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+93
+94         data TFM.Futuro_Cl;
+95         set TFM.Futuro_2;
+96         cluster_futuro= cluster;
+97         drop cluster var1;
+98         run;
+NOTE: DATA TFM.FUTURO_CL
+
+
+NOTE: There were 60 observations read from the data set TFM.FUTURO_2.
+NOTE: The data set TFM.FUTURO_CL has 60 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+99
+100        data TFM.Sode_Cl;
+101        set TFM.SD_2;
+102        cluster_sode=cluster;
+103        drop cluster var1;
+104        run;
+NOTE: DATA TFM.SODE_CL
+
+
+NOTE: There were 60 observations read from the data set TFM.SD_2.
+NOTE: The data set TFM.SODE_CL has 60 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+105
+106        proc contents data=TFM.Sode_CL;run;
+NOTE: PROC CONTENTS data=TFM.SODE_CL
+
