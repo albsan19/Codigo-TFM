@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_cluster_labels",
+  "source_file": "SAS TFM FINAL.sas",
+  "source_blob_sha": "ddf9d2d3f85f5032d37fd415d2e3931c3881b5b7",
+  "source_commit": "a69af5c61fc3dc7e459115b3022292ecfb5bd2b8",
+  "notes": "Cluster-label datasets (Relaciones_Cl ... Sode_Cl) and the PROC CONTENTS calls, lines 1-84 of the script. libname repointed to the working dir; the *_2 inputs and Encuesta_imp are stand-in datasets built in the script prelude. Author code untouched."
+}

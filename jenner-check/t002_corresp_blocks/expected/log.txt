@@ -1,0 +1,235 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in for the merged sode_ptep table the original builds from the
+4             saved cluster datasets: 60 respondents, one cluster_* column per block. */
+5          data sode_ptep;
+6            do ID = 1 to 60;
+7              cluster_relaciones = mod(ID + floor(ID / 5), 7) + 1;
+8              cluster_rrss       = mod(ID + floor(ID / 5), 10) + 1;
+9              cluster_politica   = mod(ID + floor(ID / 5), 9) + 1;
+10             cluster_europa     = mod(ID + floor(ID / 5), 7) + 1;
+11             cluster_pandemia   = mod(ID + floor(ID / 5), 8) + 1;
+12             cluster_educacion  = mod(ID + floor(ID / 5), 10) + 1;
+13             cluster_social     = mod(ID + floor(ID / 5), 4) + 1;
+14             cluster_trabajo    = mod(ID + floor(ID / 5), 10) + 1;
+15             cluster_planeta    = mod(ID + floor(ID / 5), 2) + 1;
+16             cluster_futuro     = mod(ID + floor(ID / 5), 7) + 1;
+17             cluster_sode       = mod(ID * 3 + floor(ID / 4), 5) + 1;
+18             output;
+19           end;
+20         run;
+NOTE: DATA WORK.SODE_PTEP
+
+
+NOTE: The data set WORK.SODE_PTEP has 60 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+21
+22         data sode_ptep;
+23         set sode_ptep;
+24         select (cluster_relaciones);
+25         when(1) c_relaciones = 're_1'; when(2) c_relaciones = 're_2';
+26         when(3) c_relaciones = 're_3'; when(4) c_relaciones = 're_4';
+27         when(5) c_relaciones = 're_5'; when(6) c_relaciones = 're_6';
+28         when(7) c_relaciones = 're_7';
+29         otherwise;
+30         end;
+31
+32         data sode_ptep;
+NOTE: DATA WORK.SODE_PTEP
+
+
+NOTE: There were 60 observations read from the data set WORK.SODE_PTEP.
+NOTE: The data set WORK.SODE_PTEP has 60 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+33         set sode_ptep;
+34         select (cluster_rrss);
+35         when(1) c_rrss = 'rs_1'; when(2) c_rrss = 'rs_2';
+36         when(3) c_rrss = 'rs_3'; when(4) c_rrss = 'rs_4';
+37         when(5) c_rrss = 'rs_5'; when(6) c_rrss = 'rs_6';
+38         when(7) c_rrss = 'rs_7'; when(8) c_rrss = 'rs_8';
+39         when(9) c_rrss = 'rs_9'; when(10) c_rrss = 'rs_10';
+40         otherwise;
+41         end;
+42
+43         select (cluster_politica);
+44         when(1) c_politica = 'po_1'; when(2) c_politica = 'po_2';
+45         when(3) c_politica = 'po_3'; when(4) c_politica = 'po_4';
+46         when(5) c_politica = 'po_5'; when(6) c_politica = 'po_6';
+47         when(7) c_politica = 'po_7'; when(8) c_politica = 'po_8';
+48         when(9) c_politica = 'po_9';when(10) c_politica = 'po_10';
+49         otherwise;
+50         end; run;
+NOTE: DATA WORK.SODE_PTEP
+
+
+NOTE: There were 60 observations read from the data set WORK.SODE_PTEP.
+NOTE: The data set WORK.SODE_PTEP has 60 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+51
+52
+53         data sode_ptep;
+54         set sode_ptep;
+55         select (cluster_europa);
+56         when(1) c_europa = 'eu_1'; when(2) c_europa = 'eu_2';
+57         when(3) c_europa = 'eu_3'; when(4) c_europa = 'eu_4';
+58         when(5) c_europa = 'eu_5'; when(6) c_europa = 'eu_6';
+59         when(7) c_europa = 'eu_7'; otherwise;
+60         end;
+61
+62
+63
+64         data sode_ptep;
+NOTE: DATA WORK.SODE_PTEP
+
+
+NOTE: There were 60 observations read from the data set WORK.SODE_PTEP.
+NOTE: The data set WORK.SODE_PTEP has 60 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+65         set sode_ptep;
+66         select (cluster_pandemia);
+67         when(1) c_pandemia = 'pa_1'; when(2) c_pandemia = 'pa_2';
+68         when(3) c_pandemia = 'pa_3'; when(4) c_pandemia = 'pa_4';
+69         when(5) c_pandemia = 'pa_5'; when(6) c_pandemia = 'pa_6';
+70         when(7) c_pandemia = 'pa_7'; when(8) c_pandemia = 'pa_8';
+71         otherwise;
+72         end;
+73
+74         select (cluster_educacion);
+75         when(1) c_educacion = 'ed_1'; when(2) c_educacion = 'ed_2';
+76         when(3) c_educacion = 'ed_3'; when(4) c_educacion = 'ed_4';
+77         when(5) c_educacion = 'ed_5'; when(6) c_educacion = 'ed_6';
+78         when(7) c_educacion = 'ed_7'; when(8) c_educacion = 'ed_8';
+79         when(9) c_educacion = 'ed_9'; when(10) c_educacion = 'ed_10';
+80         otherwise;
+81         end;
+82
+83         select (cluster_social);
+84         when(1) c_social = 'so_1'; when(2) c_social = 'so_2';
+85         when(3) c_social = 'so_3'; when(4) c_social = 'so_4';
+86          otherwise;
+87         end;
+88
+89         select (cluster_trabajo);
+90         when(1) c_trabajo = 'tr_1'; when(2) c_trabajo = 'tr_2';
+91         when(3) c_trabajo = 'tr_3'; when(4) c_trabajo = 'tr_4';
+92         when(5) c_trabajo = 'tr_5'; when(6) c_trabajo = 'tr_6';
+93         when(7) c_trabajo = 'tr_7'; when(8) c_trabajo = 'tr_8';
+94         when(9) c_trabajo = 'tr_9'; when(10) c_trabajo = 'tr_10';
+95         otherwise;
+96         end;
+97
+98         select (cluster_planeta);
+99         when(1) c_planeta = 'pl_1'; when(2) c_planeta = 'pl_2';
+100        otherwise;
+101        end;
+102
+103        select (cluster_futuro);
+104        when(1) c_futuro = 'ft_16'; when(2) c_futuro = 'ft_2';
+105        when(3) c_futuro = 'ft_3'; when(4) c_futuro = 'ft_4';
+106        when(5) c_futuro = 'ft_5'; when(6) c_futuro = 'ft_6';
+107        when(7) c_futuro = 'ft_7';
+108        otherwise;
+109        end;
+110
+111        run;
+NOTE: DATA WORK.SODE_PTEP
+
+
+NOTE: There were 60 observations read from the data set WORK.SODE_PTEP.
+NOTE: The data set WORK.SODE_PTEP has 60 observations and 22 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+112
+113
+114        /*Relacion Bloques*/
+115
+116        proc corresp data=sode_ptep all chi2p print=both dim=2;
+117        ods output cellchisq = aport; tables cluster_sode, c_relaciones;
+118        run;
+NOTE: PROC CORRESP data=WORK.SODE_PTEP
+
+NOTE: PROC CORRESP completed.
+119
+120        proc corresp data=sode_ptep all chi2p print=both dim=2;
+121        ods output cellchisq = aport; tables cluster_sode, c_rrss;
+122        run;
+NOTE: PROC CORRESP data=WORK.SODE_PTEP
+
+NOTE: PROC CORRESP completed.
+123
+124        proc corresp data=sode_ptep all chi2p print=both dim=2;
+125        ods output cellchisq = aport; tables cluster_sode, c_politica;
+126        run;
+NOTE: PROC CORRESP data=WORK.SODE_PTEP
+
+NOTE: PROC CORRESP completed.
+127
+128        proc corresp data=sode_ptep all chi2p print=both dim=2;
+129        ods output cellchisq = aport; tables cluster_sode, c_europa;
+130        run;
+NOTE: PROC CORRESP data=WORK.SODE_PTEP
+
+NOTE: PROC CORRESP completed.
+131
+132        proc corresp data=sode_ptep all chi2p print=both dim=2;
+133        ods output cellchisq = aport; tables cluster_sode, c_pandemia;
+134        run;
+NOTE: PROC CORRESP data=WORK.SODE_PTEP
+
+NOTE: PROC CORRESP completed.
+135
+136        proc corresp data=sode_ptep all chi2p print=both dim=2;
+137        ods output cellchisq = aport; tables cluster_sode, c_educacion;
+138        run;
+NOTE: PROC CORRESP data=WORK.SODE_PTEP
+
+NOTE: PROC CORRESP completed.
+139
+140        proc corresp data=sode_ptep all chi2p print=both dim=2;
+141        ods output cellchisq = aport; tables cluster_sode, c_social;
+142        run;
+NOTE: PROC CORRESP data=WORK.SODE_PTEP
+
+NOTE: PROC CORRESP completed.
+143
+144        proc corresp data=sode_ptep all chi2p print=both dim=2;
+145        ods output cellchisq = aport; tables cluster_sode, c_trabajo;
+146        run;
+NOTE: PROC CORRESP data=WORK.SODE_PTEP
+
+NOTE: PROC CORRESP completed.
+147
+148        /*proc corresp data=sode_ptep all chi2p print=both dim=2;
+149        ods output cellchisq = aport; tables cluster_sode, c_planeta;
+150        run;*/
+151
+152        proc corresp data=sode_ptep all chi2p print=both dim=2;
+153        ods output cellchisq = aport; tables cluster_sode, c_futuro;
+154        run;
+NOTE: PROC CORRESP data=WORK.SODE_PTEP
+
+NOTE: PROC CORRESP completed.
+155
+156
+157
+158
+159
+160        /*Todos a la vez*/
+161        proc corresp data=sode_ptep all chi2p print=both dim=2;
+162        ods output cellchisq = aport;
+163        tables cluster_sode, c_educacion c_politica  c_trabajo;
+164        run;
+NOTE: PROC CORRESP data=WORK.SODE_PTEP
+
+NOTE: PROC CORRESP completed.
+165

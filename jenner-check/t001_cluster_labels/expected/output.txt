@@ -1,0 +1,64 @@
+                                                   The Jenner System               06:16 Tuesday, December 1, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        TFM.ENCUESTA_IMP       Observations          60
+                          Member Type          DATA                   Variables             2
+                          Engine               PARQUET                Indexes               0
+                          Created              12/01/2026 06:16:10    Deleted Observations  0
+                          Last Modified        12/01/2026 06:16:10    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                      Filename           ././encuesta_imp.parquet
+                                      Release Created    1.5.131
+                                      Host Created       LINUX
+                                      Inode Number       9241520
+                                      Access Permission  rw-r--r--
+                                      File Size (bytes)  1666
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                             #    Variable     Type    Len
+
+                                             1    i            Num       8
+                                             2    tu_genero    Num       8
+
+
+                                                   The Jenner System               06:16 Tuesday, December 1, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        TFM.SODE_CL            Observations          60
+                          Member Type          DATA                   Variables             1
+                          Engine               PARQUET                Indexes               0
+                          Created              12/01/2026 06:16:10    Deleted Observations  0
+                          Last Modified        12/01/2026 06:16:10    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                         Filename           ././sode_cl.parquet
+                                         Release Created    1.5.131
+                                         Host Created       LINUX
+                                         Inode Number       9241543
+                                         Access Permission  rw-r--r--
+                                         File Size (bytes)  1171
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable        Type    Len
+
+                                            1    cluster_sode    Num       8
+

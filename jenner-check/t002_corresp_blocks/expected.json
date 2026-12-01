@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-01T06:16:12.940470Z",
+  "_captured_run_id": "r_ea492f4a965d4b7da8246d572c70b007",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SODE_PTEP has 60 observations and 12 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
